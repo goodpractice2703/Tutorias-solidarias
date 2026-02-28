@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tutorías Solidarias Universitarias — Maqueta accesible (POUR)</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#111111;
+      --muted:#333333;
+      --line:#d9d9d9;
+      --focus:#0b5fff;
+      --card:#f7f7f7;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.5;
+    }
+    a{color:#0b5fff; text-underline-offset:3px}
+    a:focus, button:focus, input:focus, select:focus, textarea:focus{
+      outline:3px solid var(--focus);
+      outline-offset:2px;
+    }
+    .skip-link{
+      position:absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden;
+    }
+    .skip-link:focus{
+      left:12px; top:12px; width:auto; height:auto; padding:10px 12px;
+      background:#fff; border:2px solid var(--focus); border-radius:10px;
+      z-index:9999;
+    }
+    header{
+      border-bottom:1px solid var(--line);
+      background:#fff;
+      position:sticky; top:0; z-index:10;
+    }
+    .container{max-width:1100px; margin:0 auto; padding:0 16px;}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:14px 0;
+    }
+    .brand{
+      display:flex; flex-direction:column;
+    }
+    .brand b{font-size:1.05rem}
+    .brand span{font-size:.9rem; color:var(--muted)}
+    nav ul{
+      list-style:none; margin:0; padding:0;
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    nav a{
+      display:inline-block;
+      padding:8px 10px;
+      border-radius:10px;
+    }
+    nav a[aria-current="page"]{
+      background:var(--card);
+      text-decoration:none;
+      border:1px solid var(--line);
+    }
+    main{padding:22px 0 40px}
+    .hero{
+      display:grid; gap:14px;
+      grid-template-columns: 1.2fr .8fr;
+      align-items:stretch;
+    }
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+    }
+    .panel{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:16px;
+    }
+    h1{font-size:1.65rem; margin:0 0 8px}
+    h2{font-size:1.25rem; margin:0 0 10px}
+    h3{font-size:1.05rem; margin:0 0 8px}
+    .muted{color:var(--muted)}
+    .cta{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:12px
+    }
+    .btn{
+      border:1px solid #0b5fff;
+      background:#0b5fff;
+      color:#fff;
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn.secondary{
+      background:#fff; color:#0b5fff;
+    }
+    .grid3{
+      display:grid; gap:14px; margin-top:16px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width:900px){
+      .grid3{grid-template-columns:1fr}
+    }
+    .card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+    }
+    .tag{
+      display:inline-block;
+      padding:3px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      font-size:.85rem;
+      background:#fff;
+    }
+    form{
+      display:grid; gap:10px;
+    }
+    label{font-weight:600}
+    input, select, textarea{
+      width:100%;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      font:inherit;
+      background:#fff;
+    }
+    textarea{min-height:92px}
+    .two{
+      display:grid; gap:12px;
+      grid-template-columns:1fr 1fr;
+    }
+    @media (max-width:900px){.two{grid-template-columns:1fr}}
+    .help{font-size:.92rem; color:var(--muted); margin-top:-6px}
+    .alert{
+      border-left:5px solid #0b5fff;
+      background:#eef4ff;
+      padding:10px 12px;
+      border-radius:12px;
+    }
+    .error{
+      border-left:5px solid #b00020;
+      background:#ffeef0;
+      padding:10px 12px;
+      border-radius:12px;
+    }
+    footer{
+      border-top:1px solid var(--line);
+      padding:18px 0;
+      color:var(--muted);
+      background:#fff;
+    }
+    details{
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px 12px;
+      background:#fff;
+    }
+    summary{cursor:pointer; font-weight:700}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand" aria-label="Nombre del sitio">
+          <b>Tutorías Solidarias Universitarias</b>
+          <span>Maqueta web accesible (metodología POUR)</span>
+        </div>
+        <nav aria-label="Navegación principal">
+          <ul>
+            <li><a href="#inicio" aria-current="page">Inicio</a></li>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#tutores">Tutores</a></li>
+            <li><a href="#reservar">Reservar</a></li>
+            <li><a href="#becas">Becas</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="#accesibilidad">Accesibilidad</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="container">
+    <section id="inicio" class="hero" aria-labelledby="titulo-inicio">
+      <div class="panel">
+        <h1 id="titulo-inicio">Aprende mejor. Paga justo. Impulsa a estudiantes universitarios.</h1>
+        <p class="muted">
+          Conectamos universitarios capacitados con alumnos de universidad y preparatoria que necesitan apoyo en
+          matemáticas, ciencias e inglés, a precios accesibles.
+        </p>
+        <div class="cta" role="group" aria-label="Acciones principales">
+          <a class="btn" href="#reservar">Reservar una tutoría</a>
+          <a class="btn secondary" href="#tutores">Conocer tutores</a>
+        </div>
+        <p class="help">
+          *Esta es una maqueta (wireframe funcional). El contenido final puede ajustarse.
+        </p>
+      </div>
+      <div class="panel" aria-label="Indicadores del modelo inclusivo">
+        <h2>Impacto del modelo</h2>
+        <ul>
+          <li><b>Empleo flexible</b> para universitarios (ingresos por hora).</li>
+          <li><b>Acceso</b> a tutorías para familias con presupuesto limitado.</li>
+          <li><b>Plan social</b>: por cada 5 tutorías pagadas, 1 beca.</li>
+        </ul>
+        <div class="alert" role="note">
+          <b>POUR:</b> Este sitio fue diseñado para ser perceptible, operable, comprensible y robusto.
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona" aria-labelledby="titulo-como" style="margin-top:22px;">
+      <h2 id="titulo-como">Cómo funciona</h2>
+      <div class="grid3" role="list">
+        <div class="card" role="listitem">
+          <span class="tag">Paso 1</span>
+          <h3>Elige materia y modalidad</h3>
+          <p class="muted">Presencial (biblioteca/espacio seguro) o en línea (videollamada).</p>
+        </div>
+        <div class="card" role="listitem">
+          <span class="tag">Paso 2</span>
+          <h3>Selecciona tutor</h3>
+          <p class="muted">Por disponibilidad, nivel y experiencia. Puedes ver reseñas.</p>
+        </div>
+        <div class="card" role="listitem">
+          <span class="tag">Paso 3</span>
+          <h3>Reserva y recibe seguimiento</h3>
+          <p class="muted">Confirmación por correo/WhatsApp y plan de estudio breve.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tutores" aria-labelledby="titulo-tutores" style="margin-top:22px;">
+      <h2 id="titulo-tutores">Tutores</h2>
+      <p class="muted">Tarjetas de ejemplo (en el sitio real se conectan a perfiles completos).</p>
+      <div class="grid3" role="list" aria-label="Listado de tutores">
+        <article class="card" role="listitem" aria-label="Tutor 1">
+          <h3>Andrea M. — Matemáticas</h3>
+          <p class="muted">Álgebra, trigonometría, precálculo. Modalidad: línea/presencial.</p>
+          <p><b>Precio:</b> $120 por sesión • <b>Nivel:</b> Uni/Prepa</p>
+          <a href="#reservar">Reservar con Andrea</a>
+        </article>
+        <article class="card" role="listitem" aria-label="Tutor 2">
+          <h3>Carlos R. — Física</h3>
+          <p class="muted">Cinemática, dinámica, electricidad básica. Modalidad: línea.</p>
+          <p><b>Precio:</b> $140 por sesión • <b>Nivel:</b> Prepa</p>
+          <a href="#reservar">Reservar con Carlos</a>
+        </article>
+        <article class="card" role="listitem" aria-label="Tutor 3">
+          <h3>María L. — Inglés</h3>
+          <p class="muted">Gramática, speaking guiado, comprensión lectora. Modalidad: línea.</p>
+          <p><b>Precio:</b> $120 por sesión • <b>Nivel:</b> Uni/Prepa</p>
+          <a href="#reservar">Reservar con María</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="reservar" aria-labelledby="titulo-reservar" style="margin-top:22px;">
+      <h2 id="titulo-reservar">Reservar tutoría</h2>
+      <div class="two">
+        <div class="card" aria-label="Formulario de reserva">
+          <form aria-describedby="ayuda-form">
+            <div class="two">
+              <div>
+                <label for="nombre">Nombre</label>
+                <input id="nombre" name="nombre" autocomplete="name" required />
+              </div>
+              <div>
+                <label for="contacto">Teléfono o correo</label>
+                <input id="contacto" name="contacto" autocomplete="email" required />
+              </div>
+            </div>
+
+            <div class="two">
+              <div>
+                <label for="materia">Materia</label>
+                <select id="materia" name="materia" required>
+                  <option value="">Selecciona</option>
+                  <option>Matemáticas</option>
+                  <option>Física</option>
+                  <option>Química</option>
+                  <option>Inglés</option>
+                </select>
+              </div>
+              <div>
+                <label for="modalidad">Modalidad</label>
+                <select id="modalidad" name="modalidad" required>
+                  <option value="">Selecciona</option>
+                  <option>En línea</option>
+                  <option>Presencial</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="two">
+              <div>
+                <label for="nivel">Nivel</label>
+                <select id="nivel" name="nivel" required>
+                  <option value="">Selecciona</option>
+                  <option>Universidad</option>
+                  <option>Preparatoria</option>
+                </select>
+              </div>
+              <div>
+                <label for="fecha">Fecha preferida</label>
+                <input id="fecha" name="fecha" type="date" required />
+              </div>
+            </div>
+
+            <div>
+              <label for="detalle">¿Qué tema necesitas reforzar?</label>
+              <textarea id="detalle" name="detalle" placeholder="Ej. ecuaciones cuadráticas, leyes de Newton, tiempos verbales…"></textarea>
+              <p class="help" id="ayuda-form">Campos obligatorios marcados. Respuesta en menos de 24 horas.</p>
+            </div>
+
+            <button class="btn" type="button" aria-label="Simular envío de la reserva" onclick="simulateSubmit()">Enviar reserva (simulación)</button>
+
+            <div id="msg" class="alert" role="status" aria-live="polite" style="display:none; margin-top:10px;"></div>
+            <div id="err" class="error" role="alert" style="display:none; margin-top:10px;"></div>
+          </form>
+        </div>
+
+        <div class="panel" aria-label="Información de costos y plan social">
+          <h3>Costos y plan social</h3>
+          <ul>
+            <li>Sesión estándar: <b>$120–$150</b> (según materia).</li>
+            <li>Paquete mensual: <b>4 sesiones</b> con descuento.</li>
+            <li><b>Beca:</b> 1 sesión becada por cada 5 sesiones pagadas.</li>
+          </ul>
+          <details>
+            <summary>POUR aplicado al formulario</summary>
+            <ul>
+              <li><b>Perceptible:</b> etiquetas claras, buen contraste, mensajes visibles.</li>
+              <li><b>Operable:</b> navegación por teclado y enfoque visible.</li>
+              <li><b>Comprensible:</b> instrucciones simples y validación.</li>
+              <li><b>Robusto:</b> HTML semántico y ARIA mínimo.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="becas" aria-labelledby="titulo-becas" style="margin-top:22px;">
+      <h2 id="titulo-becas">Becas</h2>
+      <div class="card">
+        <p>
+          El programa de becas funciona con un esquema simple: <b>por cada 5 tutorías pagadas, se financia 1 tutoría becada</b>.
+          El objetivo es atender a estudiantes con riesgo de reprobación.
+        </p>
+        <ul>
+          <li>Solicitud breve (situación académica y motivo).</li>
+          <li>Prioridad a casos de riesgo de reprobación.</li>
+          <li>Seguimiento de avance (antes/después).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="titulo-faq" style="margin-top:22px;">
+      <h2 id="titulo-faq">Preguntas frecuentes</h2>
+      <div class="two">
+        <details>
+          <summary>¿Cómo se seleccionan los tutores?</summary>
+          <p class="muted">Promedio mínimo, entrevista breve y guía de buenas prácticas de tutoría.</p>
+        </details>
+        <details>
+          <summary>¿Hay tutorías grupales?</summary>
+          <p class="muted">Sí. Grupos de 3–5 alumnos con menor costo por persona.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si no puedo asistir?</summary>
+          <p class="muted">Reagendado con aviso mínimo. Política clara en el sitio final.</p>
+        </details>
+        <details>
+          <summary>¿Cómo se mide el impacto?</summary>
+          <p class="muted">Con indicadores: asistencia, objetivos por sesión, y mejora en calificaciones.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contacto" aria-labelledby="titulo-contacto" style="margin-top:22px;">
+      <h2 id="titulo-contacto">Contacto</h2>
+      <div class="two">
+        <div class="card">
+          <h3>Canales</h3>
+          <ul>
+            <li><b>WhatsApp:</b> +52 000 000 0000</li>
+            <li><b>Correo:</b> contacto@tutorias-solidarias.mx</li>
+            <li><b>Horario:</b> Lun–Sáb 9:00–19:00</li>
+          </ul>
+          <p class="muted">Datos de ejemplo para maqueta.</p>
+        </div>
+        <div class="card">
+          <h3>Ubicación (presencial)</h3>
+          <p class="muted">Biblioteca / espacio universitario seguro (definir por campus).</p>
+          <p class="help">En el sitio final se incluirá mapa con alternativa de texto.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="accesibilidad" aria-labelledby="titulo-acc" style="margin-top:22px;">
+      <h2 id="titulo-acc">Accesibilidad (POUR)</h2>
+      <div class="grid3" role="list" aria-label="Principios POUR">
+        <div class="card" role="listitem">
+          <h3>Perceptible</h3>
+          <ul>
+            <li>Contraste alto y tipografía legible.</li>
+            <li>Etiquetas y jerarquía de encabezados.</li>
+            <li>Textos alternativos (en el sitio final, imágenes reales).</li>
+          </ul>
+        </div>
+        <div class="card" role="listitem">
+          <h3>Operable</h3>
+          <ul>
+            <li>Navegable con teclado.</li>
+            <li>Enlace “Saltar al contenido”.</li>
+            <li>Estados de enfoque visibles.</li>
+          </ul>
+        </div>
+        <div class="card" role="listitem">
+          <h3>Comprensible y robusto</h3>
+          <ul>
+            <li>Lenguaje simple y consistente.</li>
+            <li>Mensajes claros de validación.</li>
+            <li>HTML semántico y ARIA mínimo.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="help" style="margin-top:10px;">
+        Nota: Para una entrega académica, puedes anexar capturas de esta maqueta y una breve justificación POUR.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Maqueta de sitio web — Tutorías Solidarias Universitarias (Actividad con metodología POUR). </p>
+    </div>
+  </footer>
+
+  <script>
+    function simulateSubmit(){
+      const name = document.getElementById('nombre').value.trim();
+      const contact = document.getElementById('contacto').value.trim();
+      const materia = document.getElementById('materia').value;
+      const modalidad = document.getElementById('modalidad').value;
+      const nivel = document.getElementById('nivel').value;
+      const fecha = document.getElementById('fecha').value;
+
+      const msg = document.getElementById('msg');
+      const err = document.getElementById('err');
+      msg.style.display = 'none';
+      err.style.display = 'none';
+
+      if(!name || !contact || !materia || !modalidad || !nivel || !fecha){
+        err.textContent = "Faltan campos obligatorios. Revisa nombre, contacto, materia, modalidad, nivel y fecha.";
+        err.style.display = 'block';
+        return;
+      }
+      msg.textContent = "Reserva registrada (simulación). En el sitio real, aquí se enviaría confirmación por correo/WhatsApp.";
+      msg.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
